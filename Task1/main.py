@@ -3,9 +3,9 @@ from PyQt6.QtWidgets import QApplication
 from CalculationApp import CalculationApp
 
 
-def main():
-    app = QApplication(sys.argv)
-    window = CalculationApp()
+def main() -> None:
+    app: QApplication = QApplication(sys.argv)
+    window: CalculationApp = CalculationApp()
     window.show()
     sys.exit(app.exec())
 
