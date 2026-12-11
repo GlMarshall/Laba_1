@@ -3,6 +3,7 @@ from PyQt6.QtWidgets import (QHBoxLayout, QWidget, QVBoxLayout, QGridLayout,
                              QLabel, QLineEdit, QFrame, QPushButton, QMessageBox)
 from PyQt6.QtCore import Qt, QSize
 from latex_renderer import render_latex_to_pixmap
+from logic import calculate_z1, calculate_z2
 
 class CalculationApp(QWidget):
     def __init__(self):
@@ -91,8 +92,12 @@ class CalculationApp(QWidget):
 
         try:
             a = float(text_a)
-            self.result1.setText(f"{a:.6f}")
-            self.result2.setText(f"{a:.6f}")
+
+            z1 = calculate_z1(a)
+            z2 = calculate_z2(a)
+
+            self.result1.setText(f"{z1:.6f}")
+            self.result2.setText(f"{z2:.6f}")
         except ValueError as e:
             QMessageBox.critical(self, "Entering Error", str(e))
         except Exception as e:
