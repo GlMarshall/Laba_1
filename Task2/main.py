@@ -2,9 +2,9 @@ from calculateApp import SalaryApp
 from PyQt6.QtWidgets import QApplication
 import sys
 
-def main():
-    app = QApplication(sys.argv)
-    window = SalaryApp()
+def main() -> None:
+    app: QApplication = QApplication(sys.argv)
+    window: SalaryApp = SalaryApp()
     window.show()
     sys.exit(app.exec())
 
