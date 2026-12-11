@@ -72,14 +72,14 @@ class SalaryApp(QWidget):
         self.btn_clear.clicked.connect(self.on_clear_clicked)
 
     def on_calculate_clicked(self):
+        fot0_text = self.input_fot0.text().strip().replace(',', '.')
+        k_plan_text = self.input_k_plan.text().strip().replace(',', '.')
+        mrot_text = self.input_mrot.text().strip().replace(',', '.')
+
+        if not fot0_text or not k_plan_text or not mrot_text:
+            QMessageBox.warning(self, "Ошибка", "Заполните все поля!")
+            return
         try:
-            fot0_text = self.input_fot0.text().strip().replace(',', '.')
-            k_plan_text = self.input_k_plan.text().strip().replace(',', '.')
-            mrot_text = self.input_mrot.text().strip().replace(',', '.')
-
-            if not fot0_text or not k_plan_text or not mrot_text:
-                QMessageBox(self, "Ошибка", "Заполните все поля!")
-
             fot0 = float(fot0_text)
             k_plan = float(k_plan_text)
             mrot = float(mrot_text)
